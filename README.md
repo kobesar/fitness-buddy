@@ -139,34 +139,19 @@ Open your browser and navigate to `http://localhost:3000`
 
 ### Deploy to Railway
 
-1. Install Railway CLI:
-```bash
-npm install -g @railway/cli
-```
+**⚠️ Important: Railway requires specific configuration for monorepos.**
 
-2. Login to Railway:
-```bash
-railway login
-```
+See the complete step-by-step guide: **[RAILWAY_DEPLOYMENT.md](RAILWAY_DEPLOYMENT.md)**
 
-3. Create new project:
-```bash
-railway init
-```
+Quick summary:
+1. Deploy backend and frontend as separate Railway services
+2. Set `ROOT=backend` for backend service, `ROOT=frontend` for frontend
+3. Add persistent volumes for uploads and database
+4. Configure environment variables (FRONTEND_URL, VITE_API_URL)
 
-4. Deploy backend:
-```bash
-cd backend
-railway up
-```
-
-5. Deploy frontend:
-```bash
-cd frontend
-railway up
-```
-
-6. Set environment variables in Railway dashboard
+Configuration files included:
+- `backend/railway.json` and `backend/nixpacks.toml`
+- `frontend/railway.json` and `frontend/nixpacks.toml`
 
 ### Deploy to Fly.io
 
